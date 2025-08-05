@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: fit-content;
+    }
+    .wrapper {
+        width: 500px;
+        background: transparent;
+        border: 3px solid rgba(255, 255, 255, .2);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 10px rgba(0, 0 , 0, .2);
+        border-radius: 12px;
+        padding: 20px 20px;  /* Reduced padding */    
+    }
+    
+    .wrapper h1 {
+        font-size: 30px;  /* Reduced font size */
+        text-align: center;
+        color: #00563B;
+        margin-bottom: 10px;  /* Reduced margin */
+    }
+    
+    .wrapper .form-group{
+        margin-bottom: 10px ;  /* Reduced spacing between form fields */
+    }
+
+    label {
+        font-size: 16px;  /* Reduced label font size */
+        color: #ffffff;
+    }
+    
+    input[type="number"], select{
+        width: 100%;
+        padding: 8px;  /* Reduced input padding */
+        border-radius: 6px;
+        border: 1px solid #eff2f5;
+        outline: none;
+        font-size: 13px;  /* Reduced font size for inputs */
+        color: rgb(0, 0, 0);
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 40px;
+        font-size: 15px;
+        color: rgb(0, 0, 0);
+        margin-top: 5px;
+        transition: border-color 0.3s ease;
+    }
+ 
+    input[type="number"]:focus,
+    select:focus {
+        border-color: #00563B;
+    }
+    
+    .wrapper .btn {
+        width: 100%;
+        height: 38px;  /* Reduced button height */
+        background: #00563B;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 15px;  /* Reduced button font size */
+        color: white;
+        font-weight: 600;
+        transition: background 0.3s ease;
+        margin-top: 8px;  /* Reduced margin */
+    }
+    
+    .wrapper .btn:hover {
+        background: #007752;
+    }
+    
+    .wrapper .message {
+        margin-top: 12px;  /* Reduced margin */
+        font-size: 20px;  /* Reduced message font size */
+        font-weight: 600;
+        text-align: center;
+        color: #ff0000;
+    }
+    
+</style>
+{% endblock %}
+
+{% block content %}
+<section>
+    <div class="wrapper">
+        <h1>Fertilizer Prediction</h1>
+        <form method="POST" onsubmit="return check()">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="color">Select Colour Of The Soil:</label>
+                <select id="color" name="color">
+                    <option value="Black" selected>Black</option>
+                    <option value="Medium Brown" selected>Medium Brown</option>
+                    <option value="Dark Brown">Dark Brown</option>
+                    <option value="Light Brown">Light Brown</option>
+                    <option value="Reddish Brown">Reddish Brown</option>
+                    <option value="Red">Red</option>
+                </select>
+            <div class="form-group">
+                <label for="nitrogen">Enter Nitrogen:</label>
+                <input type="number" name="nitrogen" id="nitrogen" autocomplete="off" min="10" max="200"/>
+            </div>
+            <div class="form-group">
+                <label for="phosphorus">Enter Phosphorus:</label>
+                <input type="number" name="phosphorus" id="phosphorus" autocomplete="off" min="10" max="200"/>
+            </div>
+            <div class="form-group">
+                <label for="potassium">Enter Potassium:</label>
+                <input type="number" name="potassium" id="potassium" autocomplete="off" min="10" max="200"/>
+            </div>
+            <div class="form-group">
+                <label for="ph">Enter PH value:</label>
+                <input type="number" name="ph" id="ph" autocomplete="off" step="any" min="4" max="9"/>
+            </div>
+            <div class="form-group">
+                <label for="rainfall">Enter Rainfall level:</label>
+                <input type="number" name="rainfall" id="rainfall" autocomplete="off" min="250" max="4000"/>
+            </div>
+            <div class="form-group">
+                <label for="temperature">Enter soil temperature:</label>
+                <input type="number" name="temperature" id="temperature" autocomplete="off" min="0" max="50"/>
+            </div>
+            <div class="form-group">
+                <label for="crop">Select crop:</label>
+                <select id="crop" name="crop">
+                    <option value="Sugarcane">Sugarcane</option>
+                    <option value="Jowar" selected>Jowar</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Groundnut">Groundnut</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Tur">Tur</option>
+                    <option value="Urad">Urad</option>
+                    <option value="Moong">Moong</option>
+                    <option value="Gram">Gram</option>
+                    <option value="Masoor">Masoor</option>
+                    <option value="Soybean">Soybean</option>
+                    <option value="Ginger">Ginger</option>
+                    <option value="Turmeric">Turmeric</option>
+                    <option value="Grapes">Grapes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn">Predict</button>
+            </div>
+        </form>
+        <div class="message" id="msg">{{msg}}</div>
+    </div>
+</section>
+{% endblock %}
